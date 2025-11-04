@@ -1,0 +1,44 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "复制文件为备份文件",
+            "type": "shell",
+            "windows": {
+                "command": "copy \"${file}\" \"${file}.bak\""
+            },
+            "linux": {
+                "command": "cp \"${file}\" \"${file}.bak\""
+            }
+        },
+        {
+            // todo 切换文件标记
+            "label": "切换文件备份标记",
+            "type": "shell",
+            "windows": {
+                "command": "copy \"${file}\" \"${file}.bak\""
+            },
+            "linux": {
+                "command": "cp \"${file}\" \"${file}.bak\""
+            }
+        },
+        {
+            "label": "Delete Current File",
+            "type": "shell",
+            "command": "Remove-Item",
+            "args": [
+                "${file}"
+            ],
+            "options": {
+                "shell": {
+                    "executable": "pwsh.exe",
+                    "args": [
+                        "-Command"
+                    ]
+                }
+            },
+        }
+    ]
+}
