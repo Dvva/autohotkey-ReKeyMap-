@@ -4,41 +4,35 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "复制文件为备份文件",
+            "label": "复制为临时运行文件, 并运行和停止main 进程",
             "type": "shell",
             "windows": {
-                "command": "copy \"${file}\" \"${file}.bak\""
+                "command": "copy \"${file}\" \"RunTask.ahk\""
             },
             "linux": {
                 "command": "cp \"${file}\" \"${file}.bak\""
             }
         },
         {
-            // todo 切换文件标记
-            "label": "切换文件备份标记",
+            "label": "运行任务",
             "type": "shell",
-            "windows": {
-                "command": "copy \"${file}\" \"${file}.bak\""
-            },
-            "linux": {
-                "command": "cp \"${file}\" \"${file}.bak\""
-            }
-        },
-        {
-            "label": "Delete Current File",
-            "type": "shell",
-            "command": "Remove-Item",
+            "command": "D:\\__Scoop\\apps\\autohotkey\\2.0.19\\v2\\AutoHotkey64.exe",
             "args": [
-                "${file}"
+                "${input:file}",
             ],
-            "options": {
-                "shell": {
-                    "executable": "pwsh.exe",
-                    "args": [
-                        "-Command"
-                    ]
-                }
-            },
+            "group": "build",
+            "problemMatcher": []
+        },
+    ],
+    "inputs": [
+        {
+            // todo 完善功能
+            "id": "file", // 输入参数的id，与上面变量${input:branch}这个branch保持一致
+            "type": "pickString",
+            "options": [
+                "D:\\.VSCodeProject\\AutoHotkey\\RunTask.ahk"
+            ],
+            "description": "请选择文件"
         }
     ]
 }
